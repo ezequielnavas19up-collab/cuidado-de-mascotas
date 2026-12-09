@@ -1,0 +1,228 @@
+
+body {
+    margin: 0;
+    background-color: #FFF7ED;
+    color: #2D2D2D;
+    font-family: Arial, sans-serif;
+}
+
+#contenedor {
+    width: 94%;
+    margin: auto;
+}
+
+#encabezado {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#logo {
+    color: #2A9D8F;
+    font-size: 28px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#logo img {
+    width: 100px;
+    height: 75px;
+    object-fit: contain;
+}
+
+#menu {
+    background-color: #FFB5A7;
+    padding: 18px;
+    border-radius: 15px;
+}
+
+#menu a {
+    color: #2D2D2D;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 10px;
+}
+
+#principal {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin: 20px 0;
+}
+
+#presentacion {
+    width: 43%;
+}
+
+#presentacion h1 {
+    font-size: 64px;
+}
+
+#presentacion p {
+    font-size: 23px;
+    line-height: 1.5;
+}
+
+#foto {
+    width: 57%;
+}
+
+#foto img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+}
+
+#tarjetas {
+    display: flex;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.tarjeta {
+    background-color: #C9E4DC;
+    padding: 22px;
+    border-radius: 20px;
+    flex: 1;
+}
+
+.tarjeta h2 {
+    font-size: 25px;
+}
+
+.tarjeta p {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+#pie {
+    background-color: #FFB5A7;
+    text-align: center;
+    padding: 18px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+@media (max-width: 750px) {
+    #encabezado {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    #menu {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    #menu a {
+        font-size: 13px;
+    }
+
+    #principal, #tarjetas {
+        display: block;
+    }
+
+    #presentacion, #foto {
+        width: 100%;
+    }
+
+    #foto img {
+        height: auto;
+    }
+
+    .tarjeta {
+        margin-bottom: 15px;
+    }
+}
+
+
+/* MENU SIN BARRA DE FONDO */
+
+#menu {
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+#menu a {
+    color: #2D2D2D;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 0;
+    padding: 0;
+}
+
+#menu a:hover {
+    color: #2A9D8F;
+}
+
+/* ==========================================
+   EFECTOS Y ANIMACIONES
+========================================== */
+
+#logo img {
+    transition: transform 0.3s ease;
+}
+
+#logo img:hover {
+    transform: scale(1.08);
+}
+
+#menu a {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+#menu a:hover {
+    transform: translateY(-2px);
+}
+
+#presentacion {
+    animation: aparecerGatos 0.8s ease;
+}
+
+#foto img {
+    transition: transform 0.5s ease;
+}
+
+#foto img:hover {
+    transform: scale(1.05);
+}
+
+.tarjeta {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+@keyframes aparecerGatos {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #logo img,
+    #menu a,
+    #presentacion,
+    #foto img,
+    .tarjeta {
+        transition: none;
+        animation: none;
+    }
+}

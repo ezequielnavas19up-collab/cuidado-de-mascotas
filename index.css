@@ -1,0 +1,323 @@
+
+/* === 1. ESTILOS GENERALES === */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #FFF7ED;
+    color: #2D2D2D;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* === 2. ENCABEZADO === */
+
+#encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 4%;
+}
+
+#encabezado h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    margin: 0;
+    color: #2D2D2D;
+}
+
+#logo {
+    color: #2A9D8F;
+    font-size: 28px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#logo img {
+    width: 100px;
+    height: 75px;
+    object-fit: contain;
+}
+
+/* === 3. MENU === */
+
+#menu {
+    display: flex;
+    gap: 35px;
+}
+
+#menu a {
+    text-decoration: none;
+    color: #2D2D2D;
+    font-weight: bold;
+}
+
+#menu a:hover {
+    color: #2A9D8F;
+}
+
+/* === 4. PRESENTACION PRINCIPAL === */
+
+#inicio {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    align-items: center;
+    gap: 35px;
+    padding: 25px 7%;
+}
+
+#presentacion h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 46px;
+    line-height: 1.2;
+}
+
+#presentacion h1 span {
+    color: #FF7F77;
+}
+
+#presentacion p {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* === 5. BOTON === */
+
+.boton {
+    display: inline-block;
+    background-color: #2A9D8F;
+    color: white;
+    text-decoration: none;
+    padding: 16px 30px;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.boton:hover {
+    background-color: #218579;
+}
+
+/* === 6. IMAGEN PRINCIPAL === */
+
+#inicio img {
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* === 7. TARJETAS === */
+
+#tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 20px 6%;
+}
+
+#tarjetas div {
+    background-color: #EAF4EF;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+#tarjetas h2 {
+    font-family: 'Poppins', sans-serif;
+    color: #2A9D8F;
+    font-size: 23px;
+}
+
+#tarjetas p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* === 8. PIE DE PAGINA === */
+
+#contacto {
+    background-color: #2A9D8F;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 10px;
+}
+
+#contacto p {
+    font-family: 'Poppins', cursive;
+    font-size: 20px;
+}
+
+/* === 9. ADAPTACION A CELULARES === */
+
+@media screen and (max-width: 768px) {
+
+    #encabezado {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    #menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    #inicio {
+        grid-template-columns: 1fr;
+    }
+
+    #presentacion h1 {
+        font-size: 34px;
+    }
+
+    #inicio img {
+        height: 300px;
+    }
+
+    #tarjetas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* === 10. TRANSICIONES Y ANIMACIONES === */
+
+#menu a {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+#menu a:hover {
+    transform: translateY(-2px);
+}
+
+.boton {
+    transition: background-color 0.3s ease, transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.boton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+#inicio img {
+    transition: transform 0.5s ease;
+}
+
+#inicio img:hover {
+    transform: scale(1.04);
+}
+
+#tarjetas div {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#tarjetas div:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+#presentacion {
+    animation: aparecer 0.8s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #menu a,
+    .boton,
+    #inicio img,
+    #tarjetas div,
+    #presentacion {
+        transition: none;
+        animation: none;
+    }
+}
+
+
+/* === 11. GALERIA DE MASCOTAS === */
+
+#galeria-mascotas {
+    padding: 25px 6%;
+    text-align: center;
+}
+
+#galeria-mascotas h2 {
+    color: #2A9D8F;
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    margin: 0 0 22px;
+    animation: aparecerGaleria 0.8s ease;
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.galeria-item {
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+.galeria-item img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.galeria-item:hover img {
+    transform: scale(1.06);
+}
+
+@keyframes aparecerGaleria {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === 12. ADAPTACION DE LA GALERIA A CELULARES === */
+
+@media screen and (max-width: 768px) {
+    .galeria-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .galeria-item img {
+        height: 220px;
+    }
+
+    #galeria-mascotas h2 {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .galeria-item img,
+    #galeria-mascotas h2 {
+        transition: none;
+        animation: none;
+    }
+}

@@ -1,0 +1,208 @@
+
+/* ==========================================
+   1. CONFIGURACION GENERAL
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background-color: #FFF7ED;
+    color: #2D2D2D;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* CONTENEDOR */
+
+#contenedor {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: #FFF7ED;
+}
+
+/* ==========================================
+   2. ENCABEZADO
+========================================== */
+
+#encabezado,
+header > div {
+    width: 100%;
+    min-height: 90px;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #2A9D8F;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+#logo img {
+    width: 65px;
+    height: 60px;
+    object-fit: contain;
+}
+
+/* ==========================================
+   3. MENU
+========================================== */
+
+#menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+#menu a,
+nav a {
+    color: #2D2D2D;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#menu a:hover,
+nav a:hover {
+    color: #2A9D8F;
+}
+
+#menu a.activo {
+    color: #2A9D8F;
+    border-bottom: 3px solid #2A9D8F;
+    padding-bottom: 8px;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ==========================================
+   4. IMAGENES
+========================================== */
+
+img {
+    max-width: 100%;
+}
+
+/* ==========================================
+   5. TABLETS
+========================================== */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+    #encabezado,
+    header > div {
+        padding: 15px 3%;
+        gap: 15px;
+    }
+
+    #logo {
+        font-size: 19px;
+    }
+
+    #logo img {
+        width: 55px;
+        height: 50px;
+    }
+
+    #menu,
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+}
+
+/* ==========================================
+   6. CELULARES
+========================================== */
+
+@media screen and (max-width: 600px) {
+
+    #encabezado,
+    header > div {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    #logo {
+        font-size: 20px;
+    }
+
+    #logo img {
+        width: 50px;
+        height: 45px;
+    }
+
+    #menu,
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    #menu a,
+    nav a {
+        font-size: 12px;
+    }
+
+}
+
+/* ==========================================
+   7. TRANSICIONES Y EFECTOS
+========================================== */
+
+#logo img {
+    transition: transform 0.3s ease;
+}
+
+#logo img:hover {
+    transform: scale(1.08);
+}
+
+#menu a,
+nav a {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+#menu a:hover,
+nav a:hover {
+    transform: translateY(-2px);
+}
+
+/* RESPETAR PREFERENCIAS DE MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    #logo img,
+    #menu a,
+    nav a {
+        transition: none;
+    }
+}

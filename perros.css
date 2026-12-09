@@ -1,0 +1,300 @@
+
+/* ==========================================
+   1. CONTENEDOR PRINCIPAL
+========================================== */
+
+#contenedor {
+    width: 100%;
+    min-height: 100vh;
+    max-width: none;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: #FFF7ED;
+}
+
+/* ==========================================
+   2. ENCABEZADO
+========================================== */
+
+#encabezado {
+    width: 100%;
+    min-height: 90px;
+    background-color: #FFF7ED;
+}
+
+/* ==========================================
+   3. PRESENTACION PRINCIPAL
+========================================== */
+
+#principal {
+    display: grid;
+    grid-template-columns: 43% 57%;
+    align-items: center;
+    width: 100%;
+}
+
+#presentacion {
+    padding: 35px 9%;
+}
+
+#presentacion h1 {
+    color: #218579;
+    font-family: 'Poppins', sans-serif;
+    font-size: 58px;
+    margin: 0 0 12px;
+    line-height: 1.2;
+}
+
+#presentacion p {
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+#foto {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+}
+
+#foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ==========================================
+   4. TARJETAS INFORMATIVAS
+========================================== */
+
+#tarjetas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding: 25px 2%;
+    width: 100%;
+}
+
+.tarjeta {
+    background-color: #EAF4EF;
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 140px;
+    width: 100%;
+}
+
+.icono {
+    background-color: #399B91;
+    color: white;
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.informacion {
+    flex: 1;
+    min-width: 0;
+}
+
+.informacion h2 {
+    color: #267F76;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.informacion p {
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ==========================================
+   5. FRANJA INFORMATIVA
+========================================== */
+
+#franja {
+    background-color: #F17E70;
+    margin: 0 2% 8px;
+    width: 96%;
+    min-height: 45px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding-left: 15px;
+    flex-shrink: 0;
+}
+
+.escudo {
+    border: 2px solid white;
+    color: white;
+    width: 25px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   6. PIE DE PAGINA
+========================================== */
+
+#pie {
+    background-color: #399B91;
+    width: 100%;
+    height: 45px;
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   7. TABLETS
+========================================== */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+    #principal {
+        grid-template-columns: 40% 60%;
+    }
+
+    #presentacion {
+        padding: 25px;
+    }
+
+    #presentacion h1 {
+        font-size: 44px;
+    }
+
+    #foto {
+        height: 300px;
+    }
+
+    #tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 20px 3%;
+    }
+
+    .tarjeta {
+        min-height: 125px;
+    }
+
+}
+
+/* ==========================================
+   8. CELULARES
+========================================== */
+
+@media screen and (max-width: 600px) {
+
+    #principal {
+        grid-template-columns: 1fr;
+    }
+
+    #presentacion {
+        padding: 25px;
+    }
+
+    #presentacion h1 {
+        font-size: 42px;
+    }
+
+    #presentacion p {
+        font-size: 16px;
+    }
+
+    #foto {
+        height: 250px;
+    }
+
+    #tarjetas {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 18px 15px;
+    }
+
+    .tarjeta {
+        min-height: 110px;
+        padding: 18px;
+    }
+
+    .informacion h2 {
+        font-size: 15px;
+    }
+
+    .informacion p {
+        font-size: 13px;
+    }
+
+    #franja {
+        width: calc(100% - 30px);
+        margin: 0 15px 8px;
+    }
+
+}
+
+/* ==========================================
+   9. TRANSICIONES Y ANIMACIONES
+========================================== */
+
+#presentacion {
+    animation: aparecerPerros 0.8s ease;
+}
+
+#foto img {
+    transition: transform 0.5s ease;
+}
+
+#foto img:hover {
+    transform: scale(1.05);
+}
+
+.tarjeta {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.icono {
+    transition: transform 0.3s ease;
+}
+
+.icono:hover {
+    transform: scale(1.12);
+}
+
+@keyframes aparecerPerros {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #presentacion,
+    #foto img,
+    .tarjeta,
+    .icono {
+        animation: none;
+        transition: none;
+    }
+}

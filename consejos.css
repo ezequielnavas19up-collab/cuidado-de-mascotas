@@ -1,0 +1,284 @@
+
+/* ==========================================
+   1. CONTENEDOR PRINCIPAL
+========================================== */
+
+#contenedor {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    background-color: #FFF7ED;
+}
+
+/* ==========================================
+   2. ENCABEZADO
+========================================== */
+
+#encabezado {
+    background-color: #FFF7ED;
+}
+
+#logo {
+    color: #2A9D8F;
+}
+
+/* ==========================================
+   3. MENU SIN BARRA ROSADA
+========================================== */
+
+#menu {
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+#menu a {
+    color: #2D2D2D;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    margin: 0;
+    padding: 0;
+}
+
+#menu a:hover {
+    color: #2A9D8F;
+}
+
+#menu a.activo {
+    color: #2A9D8F;
+    border-bottom: 3px solid #2A9D8F;
+    padding-bottom: 8px;
+}
+
+/* ==========================================
+   4. PRESENTACION PRINCIPAL
+========================================== */
+
+#principal {
+    display: grid;
+    grid-template-columns: 43% 57%;
+    align-items: center;
+    width: 100%;
+    gap: 0;
+}
+
+#presentacion {
+    padding: 25px 10%;
+}
+
+#presentacion h1 {
+    color: #2A9D8F;
+    font-family: 'Poppins', sans-serif;
+    font-size: 58px;
+    margin: 0 0 10px;
+    line-height: 1.2;
+}
+
+#presentacion p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+#foto {
+    width: 100%;
+    height: 390px;
+    overflow: hidden;
+}
+
+#foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ==========================================
+   5. TARJETAS INFORMATIVAS
+========================================== */
+
+#tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 25px 4%;
+}
+
+.tarjeta {
+    background-color: #FFCFBF;
+    padding: 25px;
+    border-radius: 20px;
+    min-height: 150px;
+}
+
+.tarjeta h2 {
+    color: #2D2D2D;
+    font-family: 'Poppins', sans-serif;
+    font-size: 23px;
+    margin-top: 0;
+}
+
+.tarjeta p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   6. PIE DE PAGINA
+========================================== */
+
+#pie {
+    background-color: #C9E4DC;
+    text-align: center;
+    padding: 18px;
+    width: 100%;
+}
+
+#contacto {
+    color: #2D2D2D;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   7. TABLETS
+========================================== */
+
+@media screen and (min-width: 601px)
+and (max-width: 1024px) {
+
+    #principal {
+        grid-template-columns: 40% 60%;
+    }
+
+    #presentacion {
+        padding: 20px;
+    }
+
+    #presentacion h1 {
+        font-size: 42px;
+    }
+
+    #presentacion p {
+        font-size: 16px;
+    }
+
+    #foto {
+        height: 300px;
+    }
+
+    #tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+}
+
+/* ==========================================
+   8. CELULARES
+========================================== */
+
+@media screen and (max-width: 600px) {
+
+    #principal {
+        grid-template-columns: 1fr;
+    }
+
+    #presentacion {
+        padding: 25px;
+    }
+
+    #presentacion h1 {
+        font-size: 42px;
+    }
+
+    #presentacion p {
+        font-size: 16px;
+    }
+
+    #foto {
+        height: 250px;
+    }
+
+    #tarjetas {
+        grid-template-columns: 1fr;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .tarjeta {
+        padding: 20px;
+        min-height: auto;
+    }
+
+    .tarjeta h2 {
+        font-size: 21px;
+    }
+
+    .tarjeta p {
+        font-size: 15px;
+    }
+
+    #contacto {
+        font-size: 15px;
+    }
+
+}
+
+/* ==========================================
+   9. TRANSICIONES Y ANIMACIONES
+========================================== */
+
+#menu a {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+#menu a:hover {
+    transform: translateY(-2px);
+}
+
+#presentacion {
+    animation: aparecerConsejos 0.8s ease;
+}
+
+#foto img {
+    transition: transform 0.5s ease;
+}
+
+#foto img:hover {
+    transform: scale(1.05);
+}
+
+.tarjeta {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+@keyframes aparecerConsejos {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #menu a,
+    #presentacion,
+    #foto img,
+    .tarjeta {
+        transition: none;
+        animation: none;
+    }
+}

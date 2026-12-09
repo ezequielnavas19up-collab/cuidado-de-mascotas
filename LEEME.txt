@@ -1,0 +1,20 @@
+FASE 4 - CUIDADO DE MASCOTAS
+
+Contenido del paquete:
+- 5 archivos XHTML: index, perros, gatos, consejos y contactos.
+- 6 hojas CSS completas: general, index, perros, gatos, consejos y contactos.
+
+Cambios incluidos para Fase 4:
+1. Transiciones para botones y enlaces.
+2. Zoom para imagen principal y tarjetas donde aplica.
+3. Animación de aparición de la presentación/título.
+4. Galería visual responsive de tres imágenes en index.html, con efecto zoom CSS.
+5. Enlace de WhatsApp conservado en contactos.html; debe probarse haciendo clic en el navegador.
+
+También se corrige la etiqueta viewport de index.html y se agrega a gatos.html.
+
+IMPORTANTE:
+- Copia todos los archivos manteniendo la estructura del proyecto.
+- Conserva tu carpeta imagenes/ con perro.png, gato.png, consejos.png, Logo.png y las demás imágenes.
+- El número del enlace de WhatsApp no se modificó.
+- Después de copiar, prueba las cinco páginas en escritorio y en vista móvil.

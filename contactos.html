@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="es" lang="es">
+
+<head>
+
+    <title>Cuidado de Mascotas - Contacto</title>
+
+    <meta http-equiv="Content-Type"
+          content="text/html; charset=UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <!-- TIPOGRAFIAS -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap"
+          rel="stylesheet"
+          type="text/css" />
+
+    <!-- ICONOS -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          type="text/css" />
+
+    <!-- ESTILOS -->
+
+    <link rel="stylesheet"
+          type="text/css"
+          href="general.css" />
+
+    <link rel="stylesheet"
+          type="text/css"
+          href="contactos.css" />
+
+</head>
+
+<body>
+
+    <div id="contenedor">
+
+        <!-- ENCABEZADO -->
+
+        <div id="encabezado">
+
+            <div id="logo">
+
+                <img src="imagenes/Logo.png"
+                     alt="Logotipo de Cuidado de Mascotas" />
+
+                <span>Cuidado de Mascotas</span>
+
+            </div>
+
+            <!-- MENU -->
+
+            <div id="menu">
+
+                <a href="index.html">Inicio</a>
+                <a href="perros.html">Perros</a>
+                <a href="gatos.html">Gatos</a>
+                <a href="consejos.html">Consejos</a>
+                <a href="contactos.html" class="activo">Contacto</a>
+
+            </div>
+
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <div id="principal">
+
+            <!-- FORMULARIO -->
+
+            <div id="presentacion">
+
+                <h1>Contacto</h1>
+
+                <p>
+                    Estamos aquí para ayudarte.
+                    Escríbenos y con gusto
+                    te responderemos.
+                </p>
+
+                <form id="formulario">
+
+                    <div class="campo">
+
+                        <label for="nombre">Nombre</label>
+
+                        <input type="text"
+                               id="nombre"
+                               name="name"
+                               placeholder="Nombre"
+                               required="required" />
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="correo">Correo electrónico</label>
+
+                        <input type="email"
+                               id="correo"
+                               name="email"
+                               placeholder="Correo electrónico"
+                               required="required" />
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="mensaje">Mensaje</label>
+
+                        <textarea id="mensaje"
+                                  name="message"
+                                  rows="5"
+                                  cols="30"
+                                  placeholder="Escribe tu mensaje"
+                                  required="required"></textarea>
+
+                    </div>
+
+                    <input type="submit"
+                           id="enviar"
+                           value="Enviar mensaje" />
+
+                    <!-- MENSAJE DE CONFIRMACION -->
+
+                    <div id="respuesta"
+                         role="status"
+                         aria-live="polite"></div>
+
+                </form>
+
+            </div>
+
+            <!-- CONTENIDO DERECHO -->
+
+            <div id="contenido-derecho">
+
+                <div id="foto">
+
+                    <img src="imagenes/PERRO Y DUEÑO.jpg"
+                         alt="Persona compartiendo con su perro" />
+
+                </div>
+
+                <!-- TARJETAS -->
+
+                <div id="tarjetas">
+
+                    <div class="tarjeta">
+
+                        <h2>Proyecto educativo</h2>
+
+                        <p>
+                            Este sitio es parte de un proyecto
+                            escolar sobre el cuidado responsable
+                            de mascotas.
+                        </p>
+
+                    </div>
+
+                    <div class="tarjeta">
+
+                        <h2>Sugerencias</h2>
+
+                        <p>
+                            Tus ideas nos ayudan a mejorar
+                            y crear contenido útil para toda
+                            nuestra comunidad.
+                        </p>
+
+                    </div>
+
+                    <div class="tarjeta">
+
+                        <h2>Orientación veterinaria</h2>
+
+                        <p>
+                            Brindamos información general
+                            para apoyar el bienestar de tu
+                            mascota cada día.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PIE DE PAGINA -->
+
+        <div id="pie">
+
+            Amor, salud y bienestar para ellos,
+            todos los días.
+
+        </div>
+
+    </div>
+
+    <!-- BOTON WHATSAPP -->
+
+    <a href="https://wa.me/50764380489"
+       class="whatsapp"
+       title="Contactar por WhatsApp">
+
+        <i class="fa-brands fa-whatsapp whatsapp-icon"></i>
+
+        <span class="whatsapp-text">WhatsApp</span>
+
+    </a>
+
+    <!-- FUNCIONAMIENTO DEL FORMULARIO -->
+
+    <script type="text/javascript">
+    //<![CDATA[
+
+    document.getElementById("formulario").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        var formulario = this;
+        var boton = document.getElementById("enviar");
+        var respuesta = document.getElementById("respuesta");
+
+        boton.disabled = true;
+        boton.value = "Enviando mensaje...";
+
+        respuesta.className = "";
+        respuesta.textContent = "";
+
+        var datos = {
+            name: formulario.elements["name"].value,
+            email: formulario.elements["email"].value,
+            message: formulario.elements["message"].value,
+            _subject: "Nuevo mensaje - Cuidado de Mascotas",
+            _template: "table"
+        };
+
+        fetch("https://formsubmit.co/ajax/ezequielnavas19up@gmail.com", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+
+            body: JSON.stringify(datos)
+
+        })
+
+        .then(function(response) {
+            return response.json();
+        })
+
+        .then(function(data) {
+
+            if (data.success === true || data.success === "true") {
+
+                respuesta.className = "mensaje-exito";
+
+                respuesta.textContent =
+                    "¡Mensaje enviado correctamente! Gracias por contactarnos. Te responderemos pronto.";
+
+                formulario.reset();
+
+            } else {
+
+                respuesta.className = "mensaje-error";
+
+                respuesta.textContent =
+                    "No se pudo enviar el mensaje. Inténtalo nuevamente.";
+
+            }
+
+        })
+
+        .catch(function(error) {
+
+            respuesta.className = "mensaje-error";
+
+            respuesta.textContent =
+                "Ocurrió un error de conexión. Verifica tu Internet e inténtalo nuevamente.";
+
+        })
+
+        .finally(function() {
+
+            boton.disabled = false;
+            boton.value = "Enviar mensaje";
+
+        });
+
+    });
+
+    //]]>
+    </script>
+
+</body>
+</html>
